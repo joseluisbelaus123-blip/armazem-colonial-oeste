@@ -6,6 +6,8 @@ DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "postgresql://armazem:armazem_senha_local@db:5432/armazem_db",
 )
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
@@ -18,4 +20,3 @@ def get_db():
         yield db
     finally:
         db.close()
-        
