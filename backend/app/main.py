@@ -1,6 +1,7 @@
 import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.routers import auth, categorias, pedidos, produtos
 
 app = FastAPI(
     title="Armazém Colonial do Oeste API",
@@ -17,7 +18,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth.router)
+app.include_router(categorias.router)
+app.include_router(produtos.router)
+app.include_router(pedidos.router)
 
-@app.get("/health")
+
+@app.get("/health", tags=["Sistema"])
 def health_check():
     return {"status": "ok", "mensagem": "API do Armazém Colonial rodando!"}
